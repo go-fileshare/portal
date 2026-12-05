@@ -8,10 +8,10 @@ github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/go-authn/harden v0.1.0 h1:8ocSIjHGzMhSaWh2g2QCZroo9eC7i+1gyWmBgaDvCpw=
 github.com/go-authn/harden v0.1.0/go.mod h1:whEYokEtB2OBsHeKVjZv9Za73BqiQSvpFhgO4QIn7XQ=
-github.com/go-authn/oidc v0.8.1 h1:tpR8nY7H0uz1KqzYb+SGcjIM0jrlwOyyCaom+HqnaZ8=
-github.com/go-authn/oidc v0.8.1/go.mod h1:lR8wiAEESTHqmZwuK60T73WAhxIHbToZDes9k3iQqSM=
-github.com/go-authn/rp v0.6.0 h1:UDa9vylnbTvE4xdIc8HEiQA6XQhqLYGgSiOfC7Psn7U=
-github.com/go-authn/rp v0.6.0/go.mod h1:JpNexRtDrd7vJKeA/GZNNi5hNEfACdNWYQcDzqy/AOY=
+github.com/go-authn/oidc v0.10.0 h1:zpzvLGIQ56CFj4T1F5UjYi1x62/beJBi2mxmsjWr8qY=
+github.com/go-authn/oidc v0.10.0/go.mod h1:lR8wiAEESTHqmZwuK60T73WAhxIHbToZDes9k3iQqSM=
+github.com/go-authn/rp v0.6.1 h1:HTKzM0wkouba/UHauNAaYuD+E+xwOQAYY129YwBMLHM=
+github.com/go-authn/rp v0.6.1/go.mod h1:ikTqLXVvcLLOPGKdG8kPO2Nwjds3zQtWPN19TLrCrzo=
 github.com/go-authn/servercert v0.7.1 h1:s1s1Jc20bzqwSHJ1YglNWjATPs2sr4EdHrE2Uxlmocc=
 github.com/go-authn/servercert v0.7.1/go.mod h1:lv46o9W84qj9CrvYiQuk0mgpXgykWtaeS8KC80nobJs=
 github.com/go-jose/go-jose/v4 v4.1.4 h1:moDMcTHmvE6Groj34emNPLs/qtYXRVcd6S7NHbHz3kA=
