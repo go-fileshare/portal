@@ -3,8 +3,8 @@ module github.com/go-fileshare/portal
 go 1.27.4
 
 require (
-	github.com/go-authn/oidc v0.8.1
-	github.com/go-authn/rp v0.6.0
+	github.com/go-authn/oidc v0.10.0
+	github.com/go-authn/rp v0.6.1
 	github.com/go-authn/servercert v0.7.1
 	github.com/hashicorp/hcl/v2 v2.25.0
 )
