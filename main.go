@@ -70,6 +70,12 @@ func run(path string, check bool) error {
 // files re-read when they change (go-authn/servercert), or cleartext on
 // loopback behind something that terminates TLS.
 func listen(ctx context.Context, cfg *config, client *http.Client) (*http.Server, net.Listener, error) {
+	return listenWithTimeouts(ctx, cfg, client, 60*time.Second, 120*time.Second)
+}
+
+// listenWithTimeouts is listen with the API/static request deadlines passed in,
+// so a test can use short ones.
+func listenWithTimeouts(ctx context.Context, cfg *config, client *http.Client, readTimeout, writeTimeout time.Duration) (*http.Server, net.Listener, error) {
 	p, err := newPortal(ctx, cfg, client)
 	if err != nil {
 		return nil, nil, err
@@ -80,8 +86,8 @@ func listen(ctx context.Context, cfg *config, client *http.Client) (*http.Server
 	srv := &http.Server{
 		Handler:           p.handler(),
 		ReadHeaderTimeout: 10 * time.Second,
-		ReadTimeout:       60 * time.Second,
-		WriteTimeout:      120 * time.Second,
+		ReadTimeout:       readTimeout,
+		WriteTimeout:      writeTimeout,
 		IdleTimeout:       120 * time.Second,
 		MaxHeaderBytes:    64 << 10, // the session cookies, and room to spare
 		ErrorLog:          log.New(os.Stderr, "portal: http: ", 0),

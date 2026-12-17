@@ -134,6 +134,12 @@ func davHeaders(w http.ResponseWriter) {
 
 // dav is /dav/{server}/{path...}.
 func (p *portal) dav(w http.ResponseWriter, r *http.Request) {
+	// A /dav transfer is a stream and can run far longer than the
+	// server-wide API/static deadlines. Lift the whole-request deadlines for
+	// this route; ReadHeaderTimeout and IdleTimeout still bound a stalled peer.
+	rc := http.NewResponseController(w)
+	_ = rc.SetReadDeadline(time.Time{})
+	_ = rc.SetWriteDeadline(time.Time{})
 	davHeaders(w)
 	if !slices.Contains(davMethods, r.Method) {
 		w.Header().Set("Allow", strings.Join(davMethods, ", "))
